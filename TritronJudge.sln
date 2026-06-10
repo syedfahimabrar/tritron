@@ -1,0 +1,132 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.26228.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TritronJudge", "TritronJudge\TritronJudge.csproj", "{72825017-8667-4017-8A05-6E802C460B1B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Data", "Data", "{B69A97C4-8ED9-4539-84FB-E6268DF5536C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{A3917688-657C-4D3F-9331-4BB6C8A61380}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Model", "Model\Model.csproj", "{BDF2D3D8-643C-4417-AE12-8CFC104DD7A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contracts", "Contracts\Contracts.csproj", "{054061F0-2D12-4BB5-8A77-55E4DD1BFA6F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlobalAssets", "GlobalAssets\GlobalAssets.csproj", "{176F8F1F-F79A-458D-8BFB-DA0DBBD64B56}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestrictedProcess", "RestrictedProcess\RestrictedProcess.csproj", "{03C97DDB-3161-441E-BF4D-958F1E72FC90}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Workers", "Workers", "{1CE5B0B3-2E70-40E5-9A47-857DE647E9F7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocalWorker", "LocalWorker\LocalWorker.csproj", "{EB25357C-6C30-4A2B-9ADA-01442F58F1FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Worker", "Worker\Worker.csproj", "{69F092D0-D320-4E9A-8F24-90E4DB6A874C}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "LocalCompiler", "LocalCompiler\LocalCompiler.vdproj", "{2F126EAC-29AA-41BB-B294-EE61E99CD8A5}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "WorkerSetup", "WorkerSetup\WorkerSetup.vdproj", "{C5E1A352-A3E5-4FD3-B8D7-F44B68443F9D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AzureCompiler", "AzureCompiler\AzureCompiler.csproj", "{A94D4285-0214-4172-8C72-A759A13F3ADC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{72825017-8667-4017-8A05-6E802C460B1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72825017-8667-4017-8A05-6E802C460B1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72825017-8667-4017-8A05-6E802C460B1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72825017-8667-4017-8A05-6E802C460B1B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A3917688-657C-4D3F-9331-4BB6C8A61380}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3917688-657C-4D3F-9331-4BB6C8A61380}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3917688-657C-4D3F-9331-4BB6C8A61380}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3917688-657C-4D3F-9331-4BB6C8A61380}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BDF2D3D8-643C-4417-AE12-8CFC104DD7A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BDF2D3D8-643C-4417-AE12-8CFC104DD7A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BDF2D3D8-643C-4417-AE12-8CFC104DD7A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BDF2D3D8-643C-4417-AE12-8CFC104DD7A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{054061F0-2D12-4BB5-8A77-55E4DD1BFA6F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{054061F0-2D12-4BB5-8A77-55E4DD1BFA6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{054061F0-2D12-4BB5-8A77-55E4DD1BFA6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{054061F0-2D12-4BB5-8A77-55E4DD1BFA6F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{176F8F1F-F79A-458D-8BFB-DA0DBBD64B56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{176F8F1F-F79A-458D-8BFB-DA0DBBD64B56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{176F8F1F-F79A-458D-8BFB-DA0DBBD64B56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{176F8F1F-F79A-458D-8BFB-DA0DBBD64B56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{03C97DDB-3161-441E-BF4D-958F1E72FC90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{03C97DDB-3161-441E-BF4D-958F1E72FC90}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{03C97DDB-3161-441E-BF4D-958F1E72FC90}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{03C97DDB-3161-441E-BF4D-958F1E72FC90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB25357C-6C30-4A2B-9ADA-01442F58F1FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB25357C-6C30-4A2B-9ADA-01442F58F1FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB25357C-6C30-4A2B-9ADA-01442F58F1FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB25357C-6C30-4A2B-9ADA-01442F58F1FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69F092D0-D320-4E9A-8F24-90E4DB6A874C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69F092D0-D320-4E9A-8F24-90E4DB6A874C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69F092D0-D320-4E9A-8F24-90E4DB6A874C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69F092D0-D320-4E9A-8F24-90E4DB6A874C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F126EAC-29AA-41BB-B294-EE61E99CD8A5}.Debug|Any CPU.ActiveCfg = Debug
+		{2F126EAC-29AA-41BB-B294-EE61E99CD8A5}.Release|Any CPU.ActiveCfg = Release
+		{C5E1A352-A3E5-4FD3-B8D7-F44B68443F9D}.Debug|Any CPU.ActiveCfg = Debug
+		{C5E1A352-A3E5-4FD3-B8D7-F44B68443F9D}.Release|Any CPU.ActiveCfg = Release
+		{A94D4285-0214-4172-8C72-A759A13F3ADC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A94D4285-0214-4172-8C72-A759A13F3ADC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A94D4285-0214-4172-8C72-A759A13F3ADC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A94D4285-0214-4172-8C72-A759A13F3ADC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A3917688-657C-4D3F-9331-4BB6C8A61380} = {B69A97C4-8ED9-4539-84FB-E6268DF5536C}
+		{BDF2D3D8-643C-4417-AE12-8CFC104DD7A3} = {B69A97C4-8ED9-4539-84FB-E6268DF5536C}
+		{054061F0-2D12-4BB5-8A77-55E4DD1BFA6F} = {B69A97C4-8ED9-4539-84FB-E6268DF5536C}
+		{EB25357C-6C30-4A2B-9ADA-01442F58F1FE} = {1CE5B0B3-2E70-40E5-9A47-857DE647E9F7}
+		{69F092D0-D320-4E9A-8F24-90E4DB6A874C} = {1CE5B0B3-2E70-40E5-9A47-857DE647E9F7}
+		{A94D4285-0214-4172-8C72-A759A13F3ADC} = {1CE5B0B3-2E70-40E5-9A47-857DE647E9F7}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DEFAA828-3EB9-48DD-88DB-3C7A541BD91E}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 10
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://fahimabrar.visualstudio.com/
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Contracts\\Contracts.csproj
+		SccProjectTopLevelParentUniqueName1 = TritronJudge.sln
+		SccProjectName1 = Contracts
+		SccLocalPath1 = Contracts
+		SccProjectUniqueName2 = DAL\\DAL.csproj
+		SccProjectTopLevelParentUniqueName2 = TritronJudge.sln
+		SccProjectName2 = DAL
+		SccLocalPath2 = DAL
+		SccProjectUniqueName3 = GlobalAssets\\GlobalAssets.csproj
+		SccProjectName3 = GlobalAssets
+		SccLocalPath3 = GlobalAssets
+		SccProjectUniqueName4 = LocalWorker\\LocalWorker.csproj
+		SccProjectTopLevelParentUniqueName4 = TritronJudge.sln
+		SccProjectName4 = LocalWorker
+		SccLocalPath4 = LocalWorker
+		SccProjectUniqueName5 = Model\\Model.csproj
+		SccProjectTopLevelParentUniqueName5 = TritronJudge.sln
+		SccProjectName5 = Model
+		SccLocalPath5 = Model
+		SccProjectUniqueName6 = RestrictedProcess\\RestrictedProcess.csproj
+		SccProjectName6 = RestrictedProcess
+		SccLocalPath6 = RestrictedProcess
+		SccProjectUniqueName7 = TritronJudge\\TritronJudge.csproj
+		SccProjectName7 = TritronJudge
+		SccLocalPath7 = TritronJudge
+		SccProjectUniqueName8 = Worker\\Worker.csproj
+		SccProjectTopLevelParentUniqueName8 = TritronJudge.sln
+		SccProjectName8 = Worker
+		SccLocalPath8 = Worker
+		SccProjectUniqueName9 = AzureCompiler\\AzureCompiler.csproj
+		SccProjectTopLevelParentUniqueName9 = TritronJudge.sln
+		SccProjectName9 = AzureCompiler
+		SccLocalPath9 = AzureCompiler
+	EndGlobalSection
+EndGlobal

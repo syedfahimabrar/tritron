@@ -1,0 +1,303 @@
+﻿@using Elmah.ContentSyndication
+@using Microsoft.AspNet.Identity
+@using Model
+@model TritronJudge.Models.ProblemSubmissionModel
+@{
+    byte[] content = new byte[] { };
+}
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/androidstudio.min.css">
+<div style="margin-left: 1%">
+    <div class="row">
+
+        <div class="col-lg-7">
+            <!-- Example Bar Chart Card-->
+            <div class="card mb-3" style="border: blanchedalmond">
+                <h4>Problem</h4>
+                <link href="~/Content/SyntaxHighlighter/shThemeEclipse.css" rel="stylesheet" />
+                <hr />
+                @{
+                    var message = TempData["Message"] as string;
+                }
+                <input type="hidden" value="@message" id="hdnMessage" />
+                <dl class="dl-horizontal">
+
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Problem.Contest.Name)
+                    </dd>
+                    @if (Model.Problem.Contest_Id != null)
+                    {
+                        @Html.ActionLink("Back to Contest Area", "Details", "Contest",
+                            new { Id = Model.Problem.Contest_Id }, htmlAttributes: new { @class = "btn btn-primary" })
+                    }
+                    <dd>
+                        @*<h2>@Html.DisplayFor(model => model.Problem.ProblemName)</h2>*@
+                        <p><strong>TimeLimit:</strong> @Model.Problem.TimeLimit, <strong>Score: </strong>@Html.DisplayFor(model => model.Problem.Score)</p>
+                        @if (Model.Problem.Contest.EndTime < DateTime.Now)
+                        {
+                            <p><strong>Tags: </strong>@Model.Problem.Tags</p>
+                        }
+
+                    </dd>
+
+                    <dd>
+                        @Html.Raw(Model.Problem.ProblemDescription)
+                        @*@Html.Encode(Model.ProblemDescription)
+                            @Html.DisplayFor(model => model.ProblemDescription)*@
+                    </dd>
+
+
+                </dl>
+
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <!-- Example Pie Chart Card-->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <i class="fa fa-pie-chart"></i> Submit
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("Details", "Problem", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-horizontal">
+                            <h4>Problem</h4>
+                            <hr />
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Problem.ProblemName, htmlAttributes: new { @class = "control-label" })
+                                <div class="">
+                                    @Html.EditorFor(model => model.Problem.ProblemName, new { htmlAttributes = new { @readonly = "readonly", @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.Problem.ProblemName, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Language, htmlAttributes: new { @class = "control-label" })
+                                <div class="">
+                                    @{
+                                        List<SelectListItem> listItems = new List<SelectListItem>();
+                                        listItems.Add(new SelectListItem
+                                        {
+                                            Text = "C++",
+                                            Value = "CPP",
+                                            Selected = true
+                                        });
+
+                                        //listItems.Add(new SelectListItem
+                                        //{
+                                        //    Text = "Java",
+                                        //    Value = "Java"
+
+                                        //});
+                                        //listItems.Add(new SelectListItem
+                                        //{
+                                        //    Text = "Python",
+                                        //    Value = "Python"
+                                        //});
+
+                                    }
+
+                                    @Html.DropDownListFor(model => model.Language, listItems, "-- Select Lanugage --")
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.File, htmlAttributes: new { @class = "control-label" })
+                                <div class="">
+                                    @Html.TextBoxFor(model => model.File, new { type = "file" })
+                                    @Html.ValidationMessageFor(model => model.File, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Problem.Id, htmlAttributes: new { @class = "control-label" })
+                                <div class="">
+                                    @Html.EditorFor(model => model.Problem.Id, new { htmlAttributes = new { @readonly = "readonly", @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.Problem.Id, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-offset-2">
+                                    <input type="submit" value="Submit" class="btn btn-default" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer small text-muted">Updated  at @DateTime.Now </div>
+            </div>
+            <!-- Example Notifications Card-->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <i class="fa fa-bell-o"></i> Submission Area
+                </div>
+                <div>
+                    <table id="Sub" class="table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Processed
+                                </th>
+                                <th>
+                                    Time
+                                </th>
+                                <th>
+                                    Language
+                                </th>
+
+                                <th>
+                                    CompilerComment
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @if (Model.Submissions != null)
+                            {
+
+                                foreach (var item in Model.Submissions.OrderBy(i => i.SubmissionTime).Where(x => x.Participant.Id == this.User.Identity.GetUserName()))
+                                {
+
+                                    String msgcode = System.Text.Encoding.UTF8.GetString(item.Content);
+
+                                    var color = "btn";
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.IsProcessed)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.SubmissionTime)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Language)
+                                        </td>
+                                        <td>
+                                            @if (item.IsProcessed == true && item.IsCompiledSuccessfully == false)
+                                            {
+                                                color = "btn btn-danger";
+                                                item.CompilerComment = "Compilation Error";
+                                            }
+                                            else if (item.CompilerComment == "Accepted")
+                                            {
+                                                color = "btn btn-success";
+                                            }
+                                            else if (item.CompilerComment == "Wrong Answer" || item.CompilerComment == "Runtime Error" || item.CompilerComment == "Time Limit" || item.CompilerComment == "Runtime Error" || item.CompilerComment == "Memory Limit")
+                                            {
+                                                color = "btn btn-danger";
+                                            }
+                                            else if (item.CompilerComment == "Duplicate")
+                                            {
+                                                color = "btn btn-warning";
+                                            }
+                                            else
+                                            {
+                                                color = "btn btn-dark";
+                                                item.CompilerComment = "In Queue";
+                                            }
+                                            <button item-id-at="@item.Id" type="button" class="@color">
+                                                @Html.DisplayFor(modelItem => item.CompilerComment)
+                                            </button>
+
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+                <div class="card-footer small text-muted">Updated  at @DateTime.Now </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Code</h4>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body" >
+          <pre><code id="codeset" class="cpp"> </code></pre>
+          
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Problem.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
+@section scripts
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
+    <script src="~/Scripts/Encoder.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(function () {
+                $('input[type=file]').change(function () {
+                    var val = $(this).val().toLowerCase(),
+                        regex = new RegExp("(.*?)\.(c|cpp|C|CPP)$");
+
+                    if (!(regex.test(val))) {
+                        $(this).val('');
+                        alert('Please select correct file format.For c or cplus plus file extension is .cpp or .c');
+                    }
+                });
+            });
+            if($("#hdnMessage").val()!="")
+            {
+                var msg=$("#hdnMessage").val();
+                bootbox.alert(msg);
+                $("#hdnMessage").val('');//empty the value so that it won't show everytime
+            }
+            //+obj.attr("item-id-at")
+        $('#Sub button').click(function () {
+            var obj = $(this);
+            $.ajax({
+                url: '@Url.RouteUrl("DefaultApi",
+                                   new { httproute = "", controller = "Submission"})/'+obj.attr("item-id-at"),
+                //    < -- -- -- -- -- -- -- -- -- -- -- -- - > It 's represent url of api
+                type: 'GET',
+                //  -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- - > we need to set whether we getting / posting the data
+                dataType: 'json',
+                // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- > type of data
+                success: function(data, textStatus, xhr) {
+                    //@content =  data["0"].content
+                    //-- -- -- -- -- -- -- > here we can the result from data object
+                    var cn = Encoder.htmlEncode(data.code);
+                    $("#myModal").modal("toggle");
+                    $("#codeset").html(cn);
+
+                    //document.getElementById("codeset").innerHTML("Hello");
+                    // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- - > here you can proceed to get the data
+                },
+                error: function(xhr, textStatus, errorThrown) {
+                    console.log('Error in Database');
+                    // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- - >
+                    //if any error caught
+                }
+            });
+        });
+        });
+    </script>
+}

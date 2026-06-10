@@ -1,0 +1,8 @@
+version: '3.4'
+
+services:
+  azurecompiler:
+    image: ${DOCKER_REGISTRY}azurecompiler
+    build:
+      context: .\AzureCompiler
+      dockerfile: Dockerfile

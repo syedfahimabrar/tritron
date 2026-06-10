@@ -1,0 +1,26 @@
+﻿@using Microsoft.AspNet.Identity
+
+
+
+
+@if (Request.IsAuthenticated)
+{
+    <li class="nav-item">
+        @Html.ActionLink("Hello " + User.Identity.GetUserName() + "!", "Index", "Manage", routeValues: null, htmlAttributes: new {title = "Manage",@class = "btn btn-success" })
+    </li>
+    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    {
+    @Html.AntiForgeryToken()
+        <li class="nav-item">
+            <a href="javascript:document.getElementById('logoutForm').submit()"><i class="fa fa-fw fa-sign-out"></i>Logout</a>
+        </li>
+    }
+}
+else
+{
+    <li class="nav-item">@Html.ActionLink("Register", "Register", "Account", routeValues: null, htmlAttributes: new {id = "registerLink", @class = "btn btn-primary" })</li>
+    <li class="nav-item">|||</li>
+    <li class="nav-item">@Html.ActionLink("Log in", "Login", "Account", routeValues: null, htmlAttributes: new {id = "loginLink", @class = "btn btn-info"})</li>
+
+}
+    

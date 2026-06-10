@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Model.News>
+<div class="container-fluid">
+    <!-- Breadcrumbs-->
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="#">Dashboard</a>
+        </li>
+        <li class="breadcrumb-item active">My Dashboard</li>
+    </ol>
+    <!-- Icon Cards-->
+    <!-- Area Chart Example-->
+    <div class="row">
+        <div class="col-lg-9">
+            <!-- Card Columns Example Social Feed-->
+            <div class="mb-0 mt-4">
+                <i class="fa fa-newspaper-o"></i> News Feed
+            </div>
+            <hr class="mt-2">
+        <div class="card-columns">
+            <!-- Example Social Card-->
+            @foreach (var item in Model)
+            {
+                var base64 = Convert.ToBase64String(item.Image);
+                var imgSrc = String.Format("data:image/gif;base64,{0}", base64);
+                
+                    <div class="card mb-3">
+                        <a href="@Url.Action("Details","News",new{id = item.Id})">
+                            <img class="card-img-top img-fluid w-100" src="@imgSrc" alt="">
+                        </a>
+                        <div class="card-body">
+                            <h6 class="card-title mb-1"> @Html.ActionLink(item.Header, "Details",
+                                                             "News", new { id = item.Id }, null)</h6>
+                            <p class="card-text small">
+                                @Html.Raw(@item.Description.Substring(0,100))
+                                @Html.ActionLink("Read More", "Details",
+                                    "News", new { id = item.Id }, null)
+                            </p>
+                        </div>
+                        <hr class="my-0">
+
+                        <div class="card-footer small text-muted">@DateTime.Now</div>
+                    </div>
+             
+            }
+       </div>
+            
+            <!-- /Card Columns-->
+        </div>
+        <div class="col-lg-3">
+            <!-- Example Pie Chart Card-->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <i class="fa fa-pie-chart"></i>Like us at Facebook
+                </div>
+                <div class="card-body">
+                    <div class="fb-page" data-href="https://www.facebook.com/Tritrononlinejudge/" data-tabs="timeline" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/Tritrononlinejudge/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/Tritrononlinejudge/">Triron Judge</a></blockquote></div>
+                </div>
+                <div class="card-footer small text-muted">@DateTime.Now</div>
+            </div>
+            <!-- Example Notifications Card-->
+        </div>
+    </div>
+    <!-- Example DataTables Card-->
+</div>

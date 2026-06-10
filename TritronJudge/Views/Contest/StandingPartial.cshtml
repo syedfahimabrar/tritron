@@ -1,0 +1,159 @@
+﻿@model Model.Contest
+@Html.Hidden("NotifierEntity", (object)ViewBag.NotifierEntity)
+<table id="Standings" class="table table-bordered table-hover" >
+
+    @if (Model.Participants != null)
+    {
+        char a = 'A';
+        <thead>
+            <tr>
+                <th></th>
+                <th>Name</th>
+                <th></th>
+
+
+                @foreach (var item in Model.Problems.OrderBy(x => x.ProblemName))
+                {
+                    <th>
+                        @a
+                    </th>
+                    a++;
+                }
+
+            </tr>
+        </thead>
+
+        <tbody>
+        @{ int j = 0;}
+
+        @foreach (var item in Model.Standings.OrderByDescending(p => p.Participant.Submissions.Count(t => t.CompilerComment == "Accepted" && t.IsContestTime)).
+            ThenBy(p => p.score))
+        {
+            j++;
+            <tr>
+                <td>@j</td>
+                @{
+                    var penalty = (int) TimeSpan.FromMilliseconds(item.score).TotalMinutes;
+                       //item.score/(3600*60);
+                }
+                <td>@item.Participant.Id</td>
+                <td style="width: 10%">
+                    <div class="label label-info" style="background: #29abe0;border-radius: .25em .25em 0 0; text-align:center; color:white; width:80px; margin: auto;">
+                        @item.Participant.Submissions.Count(t => t.CompilerComment == "Accepted" && t.IsContestTime)
+                    </div>
+                    <div class="label label-default" style="background: black;border-radius:0 0 .25em .25em; text-align:center; color:white; width:80px;margin: auto;">
+                        @penalty<br />
+                        @item.score
+                    </div>
+                    @{ penalty = 0; }
+                    
+                </td>
+                
+                @foreach (var mal in Model.Problems.OrderBy(x => x.ProblemName))
+                {
+                    double time = 0;
+                    <td>
+                    @if (item.Participant.Submissions.Count(c => c.Problem.Id == mal.Id) > 0)
+                    {
+                    <div style="border-radius: .25em .25em 0 0" >
+                        @if (@Model.Submissions.Where(c => c.Participant.Id == item.Participant.Id && c.Problem.Id == mal.Id && c.CompilerComment == "Accepted" && c.IsContestTime) != null)
+                        {
+
+
+                            if (Model.Submissions.Count(c => c.Participant.Id == item.Participant.Id && c.Problem.Id == mal.Id && c.CompilerComment == "Accepted" && c.IsContestTime) > 0)
+                            {
+                                var acceptedpro = Model.Submissions.Where(c => c.Participant.Id == item.Participant.Id && c.Problem.Id == mal.Id && c.CompilerComment == "Accepted" && c.IsContestTime);
+                                var accepterproblem = acceptedpro.OrderBy(c => c.SubmissionTime).SingleOrDefault();
+                                time = (accepterproblem.SubmissionTime - accepterproblem.Contest.StarTime).TotalMilliseconds;
+                                var wrongcount = Model.Submissions.Where(c => c.Participant.Id == item.Participant.Id && c.IsContestTime && c.Problem.Id == mal.Id && c.CompilerComment != "Accepted" && c.CompilerComment != "Duplicate"&&c.SubmissionTime<accepterproblem.SubmissionTime).Count();
+                                time+= TimeSpan.FromMinutes(wrongcount* 20).TotalMilliseconds;
+                                penalty += (int) time;
+                                time = (int) TimeSpan.FromMilliseconds(time).TotalMinutes;
+                                <div style="color: white; background:#93c54b; text-align: center;border-radius: .25em .25em 0 0">
+                                    <div class="fa fa-check">
+                                    </div>
+                                 </div>
+                            }
+                            else
+                            {
+                                <div style="color: white; background: #f47c3c; text-align: center;border-radius: .25em .25em 0 0">
+                                    <div class="fa fa-times">
+                                    </div>
+                                </div>
+                            }
+                        }
+                        <div style="color: white; background: black; text-align: center;border-radius: 0 0 .25em .25em" class="label label-success">
+                            <div>
+                                @Model.Submissions.Where(c => c.Participant.Id == item.Participant.Id &&c.IsContestTime && c.Problem.Id == mal.Id && c.CompilerComment != "Accepted" && c.CompilerComment != "Duplicate").Count()
+                                (@time)
+                                (@penalty)
+                            </div>
+                        </div>
+                    </div>
+                    }
+                    
+
+                    @*@if (@Model.Submissions.Where(c => c.Participant.Id == item.Participant.Id && c.Problem.Id == mal.Id && c.CompilerComment == "Accepted") != null)
+                    {
+                        <div style="color: white; background: orange; text-align: center">
+                            <div class="fa fa-check">
+                            </div>
+                        </div>
+                        <div style="color: white; background: red; text-align: center" class="label label-success">
+                            <div>
+                                @Model.Submissions.Where(c => c.Participant.Id == item.Participant.Id && c.Problem.Id == mal.Id && c.CompilerComment != "Accepted" && c.CompilerComment != "Duplicate").Count()
+                            </div>
+                        </div>
+
+                    }
+                    else
+                    {
+                        <p>0</p>
+                    }
+
+
+
+                    <br />
+
+                    <button type="button" class="btn btn-danger">
+                        @if (@Model.Submissions.Where(c => c.Participant.Id == item.Participant.Id && c.Problem.Id == mal.Id && c.CompilerComment != "Accepted") != null)
+                        {
+
+                        }
+                        else
+                        {
+                            <p>0</p>
+                        }
+
+                    </button>*@
+
+                </td>
+                }
+                @*<td>
+            @Html.DisplayFor(modelItem => item.TimeLimit)
+        </td>
+        <td></td>*@
+
+
+            </tr>
+        }
+        </tbody>
+    }
+
+</table>
+    @section scripts{
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
+        <script src="~/Scripts/Encoder.js"></script>
+        <script>hljs.initHighlightingOnLoad();</script>
+        <script src="~/Scripts/watch.js"></script>
+        <script src="~/Scripts/jquery.signalR-2.2.3.min.js"></script>
+        <script src="~/signalr/hubs"></script>
+        <script>
+            $(document).ready(function() {
+                var t = $('#Standings').DataTable();
+            });
+        </script>
+        <script src="@Url.Content("~/Scripts/val.js")"></script>
+    }

@@ -1,0 +1,20 @@
+﻿@model Model.Judge
+
+<div>
+    <h4>Judge</h4>
+    <hr />
+    <dl class="dl-horizontal">
+    </dl>
+</div>
+
+@if (Model.Contests.Count != 0)
+{
+    foreach (var item in Model.Contests)
+    {
+        <h2>@item.Name</h2>
+    }
+}
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id}) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,139 @@
+﻿@using Model
+@model Model.Contest
+@using (Html.BeginForm())
+{
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <h4>Contest</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => Model.Id)
+
+            <div class="form-group">
+                @Html.LabelFor(model => Model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => Model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => Model.Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => Model.Visible, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.EditorFor(model => Model.Visible)
+                        @Html.ValidationMessageFor(model => Model.Visible, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => Model.StarTime, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => Model.StarTime, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => Model.StarTime, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => Model.EndTime, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => Model.EndTime, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => Model.EndTime, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Save" class="btn btn-default" />
+                </div>
+            </div>
+        </div>
+}
+<table id="Problems" class="table table-bordered table-hover">
+    <thead>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Problems[0].ProblemName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Problems[0].ProblemName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Problems[0].ProblemName)
+        </th>
+
+        <th>Utilitis</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var item in Model.Problems)
+    {
+        <tr>
+            <td>
+                @Html.ActionLink(item.ProblemName, "Details","Problem", new {id = item.Id},null)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Score)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TimeLimit)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new {id = item.Id}) |
+                @Html.ActionLink("Details", "Details", new {id = item.Id}) |
+                <button data-problem-id="@item.Id" class="btn-link js-delete">Delete</button>
+            </td>
+            
+        </tr>
+    }
+    </tbody>
+</table>
+    @*@Html.BeginRouteForm("",
+        new { Id = this.Model.Contest.Id })*@
+    @Html.ActionLink("Add Problem", "CreateProblemByContest",
+"Problem", new { id = this.Model.Id }, null)
+<br/>
+    @Html.ActionLink("Add Judge","AddJudge",new{id = this.Model.Id})
+</br>
+    @Html.ActionLink("Add Participant","CsvReg","Participant",new{id = this.Model.Id},null)
+
+
+
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            $("#Problems").DataTable();
+            $("#Problems .js-delete").on("click",
+                function () {
+                    var button = $(this);
+                    var obj = $(this);
+                    var Url = "@Url.RouteUrl("DefaultApi",
+                                new { httproute = "", controller = "Problem"})/";
+                    bootbox.confirm("Are you sure to delete this problem?",
+                        function(result) {
+                            if (result) {
+                                $.ajax({
+                                    url: Url + obj.attr("data-problem-id"),
+                                    method: "DELETE",
+                                    success: function() {
+                                        button.parents("tr").remove();
+                                    }
+                                });
+                            }
+                        });
+                    
+                });
+        });
+    </script>
+}
+
+

@@ -1,0 +1,90 @@
+﻿@model TritronJudge.Models.ProblemIndex
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<div class="container mbr-fullscreen">
+    @if (Model.IsJudge == true || this.User.IsInRole("Admin"))
+    {
+        @Html.ActionLink("Create New", "Create")
+    }
+    <table id="Problems" class="table">
+        <thead>
+        <tr>
+            <th>
+                ProblemName
+            </th>
+            <th>
+                Score
+            </th>
+            <th>
+                Tags
+            </th>
+
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+
+        @foreach (var item in Model.Problems)
+        {
+            <tr>
+                <td>
+                    @Html.ActionLink(item.ProblemName, "Details", new { id = item.Id })
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Score)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Tags)
+                </td>
+                @if (this.User.IsInRole("Admin"))
+                {
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new {id = item.Id}) |
+                        @Html.ActionLink("Details", "Details", new {id = item.Id}) |
+                        <button data-problem-id="@item.Id" class="btn-link js-delete">Delete</button>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+            </tr>
+        }
+        </tbody>
+
+    </table>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            $("#Problems").DataTable();
+            $("#Problems .js-delete").on("click",
+                function () {
+                    var button = $(this);
+                    var obj = $(this);
+                    var Url = "@Url.RouteUrl("DefaultApi",
+                                   new { httproute = "", controller = "Problem"})/";
+                    bootbox.confirm("Are you sure to delete this Contest?",
+                        function(result) {
+                            if (result) {
+                                $.ajax({
+                                    url: Url + obj.attr("data-problem-id"),
+                                    method: "DELETE",
+                                    success: function() {
+                                        button.parents("tr").remove();
+                                    }
+                                });
+                            }
+                        });
+                    
+                });
+        });
+    </script>
+}
